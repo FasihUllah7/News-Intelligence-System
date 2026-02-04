@@ -37,7 +37,7 @@ An intelligent news analysis platform that aggregates live news from multiple gl
                              │
                      ┌───────▼────────┐
                      │  AI Analyzer   │
-                     │  (Gemini API)  │
+                     │  (OpenAI API)  │
                      └────────────────┘
 ```
 
