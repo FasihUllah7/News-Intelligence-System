@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News Intelligence System - AI-Powered Situation Analysis</title>
+    <meta name="description"
+        content="AI-powered news aggregation and situation analysis system providing executive briefings from global news sources">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=5">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <span class="logo-icon">📊</span>
+                    News Intelligence System
+                </h1>
+                <p class="tagline">AI-Powered Situation Analysis & Briefing</p>
+            </div>
+        </header>
+
+        <!-- Control Panel -->
+        <section class="control-panel">
+            <div class="panel-card">
+                <h2 class="panel-title">Configure Analysis</h2>
+
+                <form id="analysisForm">
+                    <div class="form-group">
+                        <label for="days">
+                            <span class="label-icon">📅</span>
+                            Time Range
+                        </label>
+                        <select id="days" name="days" class="form-control">
+                            <option value="1">Last 24 hours</option>
+                            <option value="3">Last 3 days</option>
+                            <option value="7" selected>Last 7 days</option>
+                            <option value="14">Last 14 days</option>
+                            <option value="30">Last 30 days</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="topic">
+                            <span class="label-icon">🏷️</span>
+                            Topic Filter
+                        </label>
+                        <select id="topic" name="topic" class="form-control">
+                            <option value="all" selected>All Topics</option>
+                            <option value="technology">Technology</option>
+                            <option value="politics">Politics</option>
+                            <option value="economy">Economy</option>
+                            <option value="health">Health</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="analyzeBtn">
+                        <span class="btn-icon">🚀</span>
+                        Generate Briefing
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="loading-state" style="display: none;">
+            <div class="loading-card">
+                <div class="loading-spinner"></div>
+                <h3>Analyzing Global News...</h3>
+                <p id="loadingStatus">Fetching articles from multiple sources...</p>
+                <div class="loading-steps">
+                    <div class="step" id="step1">
+                        <span class="step-icon">📰</span>
+                        <span class="step-text">Fetching news articles</span>
+                    </div>
+                    <div class="step" id="step2">
+                        <span class="step-icon">🔍</span>
+                        <span class="step-text">Clustering related stories</span>
+                    </div>
+                    <div class="step" id="step3">
+                        <span class="step-icon">🤖</span>
+                        <span class="step-text">AI analysis in progress</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error State -->
+        <div id="errorState" class="error-state" style="display: none;">
+            <div class="error-card">
+                <div class="error-icon">⚠️</div>
+                <h3>Analysis Failed</h3>
+                <p id="errorMessage"></p>
+                <button class="btn-secondary" onclick="location.reload()">Try Again</button>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div id="resultsContainer" style="display: none;">
+            <!-- Overall Briefing -->
+            <section class="briefing-section">
+                <div class="briefing-card">
+                    <div class="briefing-header">
+                        <h2>
+                            <span class="section-icon">📋</span>
+                            Executive Situation Briefing
+                        </h2>
+                        <span class="briefing-badge" id="dateRange"></span>
+                    </div>
+                    <div class="briefing-content" id="overallBriefing"></div>
+                </div>
+            </section>
+
+            <!-- Major Stories -->
+            <section class="stories-section">
+                <div class="section-header">
+                    <h2>
+                        <span class="section-icon">📰</span>
+                        Major Stories
+                    </h2>
+                    <span class="story-count" id="storyCount"></span>
+                </div>
+
+                <div id="storiesContainer" class="stories-grid"></div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by AI • Sources: BBC, Reuters, TechCrunch</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}?v=4"></script>
+</body>
+
+</html>
